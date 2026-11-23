@@ -20,7 +20,7 @@
 <meta property="og:url" content="https://joanan.cn/post/Hello%20world.html">
 <meta property="og:image" content="/avatar.svg">
 <title>Hello world</title>
-<link href="//unpkg.com/@wooorm/starry-night@2.1.1/style/both.css" rel="stylesheet" />
+
 
 
 </head>
@@ -170,20 +170,23 @@ body{box-sizing: border-box;min-width: 200px;max-width: 900px;margin: 20px auto;
 <hr>
 <h2>7. 代码块与语法高亮</h2>
 <p>行内：<code class="notranslate">const x = 1</code></p>
-<div class="highlight highlight-source-js"><pre class="notranslate"><span class="pl-k">function</span> <span class="pl-en">greet</span><span class="pl-kos">(</span><span class="pl-s1">name</span><span class="pl-kos">)</span> <span class="pl-kos">{</span>
-  <span class="pl-k">return</span> <span class="pl-s">`Hello, <span class="pl-s1"><span class="pl-kos">${</span><span class="pl-s1">name</span><span class="pl-kos">}</span></span>!`</span><span class="pl-kos">;</span>
-<span class="pl-kos">}</span>
+<pre lang="javascript" class="notranslate"><code class="notranslate">function greet(name) {
+  return `Hello, ${name}!`;
+}
 
-<span class="pl-smi">console</span><span class="pl-kos">.</span><span class="pl-en">log</span><span class="pl-kos">(</span><span class="pl-en">greet</span><span class="pl-kos">(</span><span class="pl-s">"Markdown"</span><span class="pl-kos">)</span><span class="pl-kos">)</span><span class="pl-kos">;</span></pre></div>
-<div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-k">def</span> <span class="pl-en">add</span>(<span class="pl-s1">a</span>, <span class="pl-s1">b</span>):
-    <span class="pl-k">return</span> <span class="pl-s1">a</span> <span class="pl-c1">+</span> <span class="pl-s1">b</span>
+console.log(greet("Markdown"));
+</code></pre>
+<pre lang="python" class="notranslate"><code class="notranslate">def add(a, b):
+    return a + b
 
-<span class="pl-en">print</span>(<span class="pl-en">add</span>(<span class="pl-c1">1</span>, <span class="pl-c1">2</span>))</pre></div>
-<div class="highlight highlight-source-ts"><pre class="notranslate"><span class="pl-k">type</span> <span class="pl-smi">User</span> <span class="pl-c1">=</span> <span class="pl-kos">{</span> <span class="pl-c1">id</span>: <span class="pl-smi">number</span><span class="pl-kos">;</span> <span class="pl-c1">name</span>: <span class="pl-smi">string</span> <span class="pl-kos">}</span><span class="pl-kos">;</span>
+print(add(1, 2))
+</code></pre>
+<pre lang="ts" class="notranslate"><code class="notranslate">type User = { id: number; name: string };
 
-<span class="pl-k">export</span> <span class="pl-k">function</span> <span class="pl-en">hello</span><span class="pl-kos">(</span><span class="pl-s1">user</span>: <span class="pl-smi">User</span><span class="pl-kos">)</span>: <span class="pl-smi">string</span> <span class="pl-kos">{</span>
-  <span class="pl-k">return</span> <span class="pl-s">`Hi, <span class="pl-s1"><span class="pl-kos">${</span><span class="pl-s1">user</span><span class="pl-kos">.</span><span class="pl-c1">name</span><span class="pl-kos">}</span></span>`</span><span class="pl-kos">;</span>
-<span class="pl-kos">}</span></pre></div>
+export function hello(user: User): string {
+  return `Hi, ${user.name}`;
+}
+</code></pre>
 <pre class="notranslate"><code class="notranslate">plain text
 line 2
 </code></pre>
@@ -263,8 +266,8 @@ line 2
 </table></markdown-accessiblity-table>
 <hr>
 <h2>10. 脚注与表情</h2>
-<p>标准脚注：这里有一个引用<sup><a href="#user-content-fn-1-6fe6641cfb5deb895e288d6429ee3a95" id="user-content-fnref-1-6fe6641cfb5deb895e288d6429ee3a95" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>。<br>
-命名脚注：另见说明<sup><a href="#user-content-fn-note-6fe6641cfb5deb895e288d6429ee3a95" id="user-content-fnref-note-6fe6641cfb5deb895e288d6429ee3a95" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup>。</p>
+<p>标准脚注：这里有一个引用<sup><a href="#user-content-fn-1-d0c153ad4c332b32377fb75626d87fcc" id="user-content-fnref-1-d0c153ad4c332b32377fb75626d87fcc" data-footnote-ref="" aria-describedby="footnote-label">1</a></sup>。<br>
+命名脚注：另见说明<sup><a href="#user-content-fn-note-d0c153ad4c332b32377fb75626d87fcc" id="user-content-fnref-note-d0c153ad4c332b32377fb75626d87fcc" data-footnote-ref="" aria-describedby="footnote-label">2</a></sup>。</p>
 <p>表情简码：:rocket: :white_check_mark: :warning: :smile: :thumbsup:</p>
 <p>原生 Emoji：😊 🚀 ✅ <g-emoji class="g-emoji" alias="warning">⚠️</g-emoji> 💻 🌍</p>
 <hr>
@@ -334,86 +337,97 @@ $$\frac{d}{dx}\left( \int_{0}^{x} f(t)\,dt \right) = f(x)$$
 <hr>
 <h2>12. Mermaid 图表</h2>
 <h3>12.1 流程图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">flowchart</span> <span class="pl-c1">TD</span>
-  <span class="pl-ent">A</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>开始<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span> <span class="pl-k">--&gt;</span> <span class="pl-ent">B</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">{</span></span><span class="pl-s"><span class="pl-pds">"</span>判断<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">}</span></span></span>
-  <span class="pl-ent">B</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">"是"</span><span class="pl-k">|</span> <span class="pl-ent">C</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>处理<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
-  <span class="pl-ent">B</span> <span class="pl-k">--&gt;</span><span class="pl-k">|</span><span class="pl-s">"否"</span><span class="pl-k">|</span> <span class="pl-ent">D</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">[</span></span><span class="pl-s"><span class="pl-pds">"</span>结束<span class="pl-pds">"</span></span><span class="pl-pds"><span class="pl-sg">]</span></span></span>
-  <span class="pl-ent">C</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">D</span></pre></div>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">graph</span> <span class="pl-c1">LR</span>
-  <span class="pl-ent">X</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Y</span> <span class="pl-k">--&gt;</span> <span class="pl-ent">Z</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">flowchart TD
+  A["开始"] --&gt; B{"判断"}
+  B --&gt;|"是"| C["处理"]
+  B --&gt;|"否"| D["结束"]
+  C --&gt; D
+</code></pre>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">graph LR
+  X --&gt; Y --&gt; Z
+</code></pre>
 <h3>12.2 时序图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">sequenceDiagram</span>
-  <span class="pl-k">participant</span> <span class="pl-ent">U</span> <span class="pl-k">as</span> <span class="pl-ent">User</span>
-  <span class="pl-k">participant</span> <span class="pl-ent">S</span> <span class="pl-k">as</span> <span class="pl-ent">Server</span>
-  <span class="pl-ent">U</span><span class="pl-k">-&gt;&gt;</span><span class="pl-ent">S</span><span class="pl-k">:</span> <span class="pl-s">Request</span>
-  <span class="pl-ent">S</span><span class="pl-k">--&gt;&gt;</span><span class="pl-ent">U</span><span class="pl-k">:</span> <span class="pl-s">Response</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">sequenceDiagram
+  participant U as User
+  participant S as Server
+  U-&gt;&gt;S: Request
+  S--&gt;&gt;U: Response
+</code></pre>
 <h3>12.3 类图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">classDiagram</span>
-  <span class="pl-k">class</span> <span class="pl-en">Animal</span> <span class="pl-sg">{</span>
-    <span class="pl-k"><span class="pl-sg">+</span></span><span class="pl-k">String</span> <span class="pl-en">name</span>
-    <span class="pl-k"><span class="pl-sg">+</span></span><span class="pl-en">eat</span>()
-  <span class="pl-sg">}</span>
-  <span class="pl-k">class</span> <span class="pl-en">Dog</span> <span class="pl-sg">{</span>
-    <span class="pl-k"><span class="pl-sg">+</span></span><span class="pl-en">bark</span>()
-  <span class="pl-sg">}</span>
-  <span class="pl-en">Animal</span> <span class="pl-k">&lt;|--</span> <span class="pl-en">Dog</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">classDiagram
+  class Animal {
+    +String name
+    +eat()
+  }
+  class Dog {
+    +bark()
+  }
+  Animal &lt;|-- Dog
+</code></pre>
 <h3>12.4 状态图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">stateDiagram-v2</span>
-  <span class="pl-c1">[*]</span> <span class="pl-k">--&gt;</span> <span class="pl-v">Idle</span>
-  <span class="pl-v">Idle</span> <span class="pl-k">--&gt;</span> <span class="pl-v">Running</span><span class="pl-k">:</span> <span class="pl-s">start</span>
-  <span class="pl-v">Running</span> <span class="pl-k">--&gt;</span> <span class="pl-v">Idle</span><span class="pl-k">:</span> <span class="pl-s">stop</span>
-  <span class="pl-v">Running</span> <span class="pl-k">--&gt;</span> <span class="pl-c1">[*]</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">stateDiagram-v2
+  [*] --&gt; Idle
+  Idle --&gt; Running: start
+  Running --&gt; Idle: stop
+  Running --&gt; [*]
+</code></pre>
 <h3>12.5 ER 图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">erDiagram</span>
-  <span class="pl-en">USER</span> <span class="pl-k">||--o{</span> <span class="pl-en">ORDER</span> <span class="pl-k">:</span> <span class="pl-s">places</span>
-  <span class="pl-en">ORDER</span> <span class="pl-k">||--|{</span> <span class="pl-en">LINE_ITEM</span> <span class="pl-k">:</span> <span class="pl-s">contains</span>
-  <span class="pl-en">USER</span> <span class="pl-sg">{</span>
-    <span class="pl-k">string</span> <span class="pl-en">id</span>
-    <span class="pl-k">string</span> <span class="pl-en">name</span>
-  <span class="pl-sg">}</span>
-  <span class="pl-en">LINE_ITEM</span> <span class="pl-sg">{</span>
-    <span class="pl-k">int</span> <span class="pl-en">quantity</span>
-    <span class="pl-k">float</span> <span class="pl-en">price</span>
-  <span class="pl-sg">}</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">erDiagram
+  USER ||--o{ ORDER : places
+  ORDER ||--|{ LINE_ITEM : contains
+  USER {
+    string id
+    string name
+  }
+  LINE_ITEM {
+    int quantity
+    float price
+  }
+</code></pre>
 <h3>12.6 甘特图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">gantt</span>
-  <span class="pl-k">title</span> <span class="pl-s">Demo Gantt</span>
-  <span class="pl-k">dateFormat</span> <span class="pl-s"><span class="pl-c1">YYYY</span>-<span class="pl-c1">MM</span>-<span class="pl-c1">DD</span></span>
-  <span class="pl-k">section</span> <span class="pl-s">Phase</span>
-  <span class="pl-e">Design</span> <span class="pl-k">:</span><span class="pl-en">a1</span><span class="pl-sg">,</span> <span class="pl-c1">2026-01-01</span><span class="pl-sg">,</span> <span class="pl-c1">7</span><span class="pl-k">d</span>
-  <span class="pl-e">Develop</span> <span class="pl-k">:</span><span class="pl-en">a2</span><span class="pl-sg">,</span> <span class="pl-k">after</span> <span class="pl-en">a1</span><span class="pl-sg">,</span> <span class="pl-c1">14</span><span class="pl-k">d</span>
-  <span class="pl-e">Test</span> <span class="pl-k">:</span><span class="pl-en">a3</span><span class="pl-sg">,</span> <span class="pl-k">after</span> <span class="pl-en">a2</span><span class="pl-sg">,</span> <span class="pl-c1">5</span><span class="pl-k">d</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">gantt
+  title Demo Gantt
+  dateFormat YYYY-MM-DD
+  section Phase
+  Design :a1, 2026-01-01, 7d
+  Develop :a2, after a1, 14d
+  Test :a3, after a2, 5d
+</code></pre>
 <h3>12.7 饼图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">pie</span>
-  <span class="pl-k">title</span> <span class="pl-s">Demo Share</span>
-  <span class="pl-s">"A<span class="pl-pds">"</span></span> <span class="pl-k">:</span> <span class="pl-c1">40</span>
-  <span class="pl-s">"B<span class="pl-pds">"</span></span> <span class="pl-k">:</span> <span class="pl-c1">30</span>
-  <span class="pl-s">"C<span class="pl-pds">"</span></span> <span class="pl-k">:</span> <span class="pl-c1">30</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">pie
+  title Demo Share
+  "A" : 40
+  "B" : 30
+  "C" : 30
+</code></pre>
 <h3>12.8 思维导图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">mindmap</span>
-  <span class="pl-ent">root</span><span class="pl-s"><span class="pl-pds"><span class="pl-sg">((</span></span>Markdown<span class="pl-pds"><span class="pl-sg">))</span></span></span>
-    <span class="pl-ent">Base</span>
-      <span class="pl-ent">Heading</span>
-      <span class="pl-ent">List</span>
-    <span class="pl-ent">Extra</span>
-      <span class="pl-ent">GFM</span>
-      <span class="pl-ent">Math</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">mindmap
+  root((Markdown))
+    Base
+      Heading
+      List
+    Extra
+      GFM
+      Math
+</code></pre>
 <h3>12.9 Git 分支图</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">gitGraph</span>
-  <span class="pl-k">commit</span> <span class="pl-v">id</span><span class="pl-k">:</span> <span class="pl-s"><span class="pl-pds">"</span>init<span class="pl-pds">"</span></span>
-  <span class="pl-k">branch</span> <span class="pl-en">develop</span>
-  <span class="pl-k">checkout</span> <span class="pl-en">develop</span>
-  <span class="pl-k">commit</span> <span class="pl-v">id</span><span class="pl-k">:</span> <span class="pl-s"><span class="pl-pds">"</span>feat<span class="pl-pds">"</span></span>
-  <span class="pl-k">checkout</span> <span class="pl-en">main</span>
-  <span class="pl-k">merge</span> <span class="pl-en">develop</span>
-  <span class="pl-k">commit</span> <span class="pl-v">id</span><span class="pl-k">:</span> <span class="pl-s"><span class="pl-pds">"</span>release<span class="pl-pds">"</span></span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">gitGraph
+  commit id: "init"
+  branch develop
+  checkout develop
+  commit id: "feat"
+  checkout main
+  merge develop
+  commit id: "release"
+</code></pre>
 <h3>12.10 时间线</h3>
-<div class="highlight highlight-source-mermaid"><pre class="notranslate"><span class="pl-k">timeline</span>
-    <span class="pl-k">title</span> <span class="pl-s">项目里程碑</span>
-    <span class="pl-ent">2026-10-01 </span><span class="pl-k">:</span> <span class="pl-en">立项</span>
-    <span class="pl-ent">2026-10-07 </span><span class="pl-k">:</span> <span class="pl-en">设计完成</span>
-    <span class="pl-ent">2026-10-14 </span><span class="pl-k">:</span> <span class="pl-en">开发启动</span>
-    <span class="pl-ent">2026-11-01 </span><span class="pl-k">:</span> <span class="pl-en">测试</span></pre></div>
+<pre lang="mermaid" class="notranslate"><code class="notranslate">timeline
+    title 项目里程碑
+    2026-10-01 : 立项
+    2026-10-07 : 设计完成
+    2026-10-14 : 开发启动
+    2026-11-01 : 测试
+</code></pre>
 <hr>
 <h2>13. 图片灯箱（medium-zoom）</h2>
 <p>点击图片应出现半透明遮罩、图片居中放大。链接包裹的图、代码块里的图一般不应进灯箱。</p>
@@ -428,7 +442,8 @@ $$\frac{d}{dx}\left( \int_{0}^{x} f(t)\,dt \right) = f(x)$$
 <h3>13.4 行内图</h3>
 <p>这是一段文字，里面放一张图 <a target="_blank" rel="noopener noreferrer nofollow" href="https://camo.githubusercontent.com/f219062516e5e609aff5291208c8e017ca2ec44329e0c5f2d0519bbe21f91e61/68747470733a2f2f706c616365686f6c642e636f2f36347836342f706e673f746578743d696e"><img src="https://camo.githubusercontent.com/f219062516e5e609aff5291208c8e017ca2ec44329e0c5f2d0519bbe21f91e61/68747470733a2f2f706c616365686f6c642e636f2f36347836342f706e673f746578743d696e" alt="小图" data-canonical-src="https://placehold.co/64x64/png?text=in" style="max-width: 100%;"></a> 然后继续文字。</p>
 <h3>13.5 代码块里的图片语法（不应触发灯箱）</h3>
-<div class="highlight highlight-text-md"><pre class="notranslate"><span class="pl-s">![</span>不应灯箱<span class="pl-s">]</span><span class="pl-s">(</span><span class="pl-corl">https://placehold.co/100x100/png?text=code</span><span class="pl-s">)</span></pre></div>
+<pre lang="markdown" class="notranslate"><code class="notranslate">![不应灯箱](https://placehold.co/100x100/png?text=code)
+</code></pre>
 <hr>
 <h2>14. 字符与多语言（精简）</h2>
 <h3>14.1 ASCII 与易混标点</h3>
@@ -473,11 +488,11 @@ title: demo
 <p>PlantUML / Graphviz / Vega 等非 Mermaid 图表：本站只渲染 <code class="notranslate">mermaid</code> 围栏，其它语言会当普通代码块。</p>
 <section data-footnotes="" class="footnotes"><h2 id="footnote-label" class="sr-only">Footnotes</h2>
 <ol>
-<li id="user-content-fn-1-6fe6641cfb5deb895e288d6429ee3a95">
-<p>数字脚注内容。 <a href="#user-content-fnref-1-6fe6641cfb5deb895e288d6429ee3a95" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
+<li id="user-content-fn-1-d0c153ad4c332b32377fb75626d87fcc">
+<p>数字脚注内容。 <a href="#user-content-fnref-1-d0c153ad4c332b32377fb75626d87fcc" data-footnote-backref="" aria-label="Back to reference 1" class="data-footnote-backref">↩</a></p>
 </li>
-<li id="user-content-fn-note-6fe6641cfb5deb895e288d6429ee3a95">
-<p>命名脚注内容。 <a href="#user-content-fnref-note-6fe6641cfb5deb895e288d6429ee3a95" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
+<li id="user-content-fn-note-d0c153ad4c332b32377fb75626d87fcc">
+<p>命名脚注内容。 <a href="#user-content-fnref-note-d0c153ad4c332b32377fb75626d87fcc" data-footnote-backref="" aria-label="Back to reference 2" class="data-footnote-backref">↩</a></p>
 </li>
 </ol>
 </section></div>
